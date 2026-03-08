@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Feliz Día de la Mujer, mamá Irma</title>
+  <meta name="description" content="Página especial por el Día de la Mujer para mamá Irma." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bgTop:#0b0b12;
+      --bgBot:#140a1b;
+
+      --text:#faf7ff;
+      --muted:#d3c6ea;
+
+      --rose:#ff6bb7;
+      --violet:#8b5cff;
+      --champ:#ffd8a6;
+
+      --stroke: rgba(255,255,255,.12);
+      --shadow: 0 18px 55px rgba(0,0,0,.45);
+      --shadowSoft: 0 12px 30px rgba(0,0,0,.28);
+
+      --radius: 22px;
+      --radius2: 18px;
+
+      --ring: 0 0 0 3px rgba(255,107,183,.18);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 14% 6%, rgba(255,107,183,.22), transparent 58%),
+        radial-gradient(1000px 800px at 86% 15%, rgba(139,92,255,.20), transparent 60%),
+        radial-gradient(1000px 900px at 50% 88%, rgba(255,216,166,.14), transparent 66%),
+        linear-gradient(180deg, var(--bgTop), var(--bgBot));
+      overflow-x:hidden;
+    }
+
+    /* Background shimmer */
+    .shimmer{
+      position:fixed;
+      inset:-60px;
+      pointer-events:none;
+      opacity:.22;
+      background:
+        radial-gradient(500px 340px at 20% 20%, rgba(255,255,255,.12), transparent 60%),
+        radial-gradient(620px 420px at 80% 35%, rgba(255,255,255,.10), transparent 60%),
+        radial-gradient(680px 520px at 50% 90%, rgba(255,255,255,.08), transparent 62%);
+      filter: blur(1px);
+      animation: shimmerMove 14s ease-in-out infinite;
+    }
+    @keyframes shimmerMove{
+      0%,100%{ transform: translate3d(0,0,0) rotate(0deg); }
+      50%{ transform: translate3d(0,-16px,0) rotate(1.5deg); }
+    }
+
+    /* Sparkles */
+    .sparkles{
+      position:fixed;
+      inset:-40px;
+      pointer-events:none;
+      opacity:.52;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.35) 0 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,.22) 0 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,.18) 0 1px, transparent 2px);
+      background-size: 220px 220px, 260px 260px, 320px 320px;
+      background-position: 0 0, 50px 30px, 120px 80px;
+      filter: blur(.25px);
+      animation: drift 18s ease-in-out infinite;
+    }
+    @keyframes drift{
+      0%,100%{ transform: translate3d(0,0,0); }
+      50%{ transform: translate3d(0,-14px,0); }
+    }
+
+    /* Floating hearts + petals */
+    .fx-layer{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index: 0;
+      filter: drop-shadow(0 18px 30px rgba(0,0,0,.25));
+    }
+
+    .heart{
+      position:absolute;
+      bottom:-70px;
+      left: var(--x);
+      width: var(--s);
+      height: var(--s);
+      transform: translate3d(0,0,0) rotate(var(--r));
+      animation: rise var(--d) linear infinite;
+      opacity: var(--o);
+    }
+    .heart::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.70), rgba(255,107,183,.40) 45%, rgba(139,92,255,.16) 72%, transparent 74%);
+      mask: url('data:image/svg+xml;utf8,\
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">\
+<path d="M12 21s-7-4.6-9.5-8.7C.6 9.1 2.2 6 5.6 5.3c1.8-.4 3.4.3 4.4 1.5 1-1.2 2.6-1.9 4.4-1.5 3.4.7 5 3.8 3.1 7C19 16.4 12 21 12 21z"/>\
+</svg>') center / contain no-repeat;
+      -webkit-mask: url('data:image/svg+xml;utf8,\
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">\
+<path d="M12 21s-7-4.6-9.5-8.7C.6 9.1 2.2 6 5.6 5.3c1.8-.4 3.4.3 4.4 1.5 1-1.2 2.6-1.9 4.4-1.5 3.4.7 5 3.8 3.1 7C19 16.4 12 21 12 21z"/>\
+</svg>') center / contain no-repeat;
+      opacity:.95;
+    }
+    @keyframes rise{
+      0%   { transform: translate3d(0,0,0) rotate(var(--r)); }
+      100% { transform: translate3d(calc(var(--dx) * 1px), -120vh, 0) rotate(calc(var(--r) + 40deg)); }
+    }
+
+    .petal{
+      position:absolute;
+      top:-80px;
+      left: var(--x);
+      width: var(--s);
+      height: calc(var(--s) * 0.78);
+      opacity: var(--o);
+      transform: translate3d(0,0,0) rotate(var(--r));
+      animation: fall var(--d) linear infinite;
+      filter: blur(.1px);
+    }
+    .petal::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), rgba(255,216,166,.40) 40%, rgba(255,107,183,.18) 68%, transparent 72%);
+      border-radius: 999px;
+      transform: rotate(22deg);
+      box-shadow: 0 8px 18px rgba(0,0,0,.14);
+    }
+    .petal::after{
+      content:"";
+      position:absolute;
+      width: 60%;
+      height: 70%;
+      left: 18%;
+      top: 12%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 60%);
+      border-radius: 999px;
+      transform: rotate(-18deg);
+      opacity:.8;
+    }
+    @keyframes fall{
+      0%{ transform: translate3d(0,0,0) rotate(var(--r)); }
+      100%{ transform: translate3d(calc(var(--dx) * 1px), 120vh, 0) rotate(calc(var(--r) + 180deg)); }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .sparkles, .shimmer, .heart, .petal{ animation: none !important; }
+      .btn-primary{ animation: none !important; }
+    }
+
+    .wrap{
+      width:min(980px, 100%);
+      margin:0 auto;
+      padding: 22px 14px 52px 14px;
+      position:relative;
+      z-index: 1;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(15,15,28,.40);
+      color: rgba(211,198,234,.95);
+      font-size: 13px;
+      letter-spacing: .2px;
+      box-shadow: var(--shadowSoft);
+    }
+    .dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--rose) 35%, rgba(255,107,183,.18) 70%);
+      box-shadow: 0 0 22px rgba(255,107,183,.55);
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: rgba(250,247,255,.92);
+      font-size: 13px;
+      box-shadow: var(--shadowSoft);
+      white-space: nowrap;
+    }
+
+    .hero{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background:
+        linear-gradient(135deg, rgba(255,107,183,.16), rgba(139,92,255,.10)),
+        rgba(16,16,34,.42);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .ribbon{
+      height: 7px;
+      background: linear-gradient(90deg, rgba(255,107,183,.95), rgba(255,216,166,.78), rgba(139,92,255,.92));
+      opacity:.95;
+    }
+    .hero-inner{ padding: 18px 16px 14px 16px; }
+
+    h1{
+      margin: 12px 0 8px 0;
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      letter-spacing: -.5px;
+      font-size: 30px;
+      line-height: 1.12;
+    }
+    @media (min-width: 760px){ h1{ font-size: 40px; } }
+
+    .subtitle{
+      margin:0 0 14px 0;
+      color: var(--muted);
+      font-size: 14.7px;
+      line-height: 1.65;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 12px;
+    }
+    .btn{
+      appearance:none;
+      border:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      text-decoration:none;
+      font-weight: 700;
+      font-size: 14px;
+      min-height: 44px;
+      cursor:pointer;
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadowSoft);
+      transition: transform .12s ease, filter .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:active{ transform: scale(.99); }
+    .btn:focus{ outline:none; box-shadow: var(--shadowSoft), var(--ring); }
+
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(255,107,183,.95), rgba(139,92,255,.75));
+      border-color: rgba(255,255,255,.22);
+      animation: pulse 3.2s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100% { filter: brightness(1); transform: translate3d(0,0,0) scale(1); }
+      50% { filter: brightness(1.06); transform: translate3d(0,0,0) scale(1.01); }
+    }
+    .btn-ghost{ background: rgba(255,255,255,.045); }
+    .icon{ width:18px; height:18px; display:inline-grid; place-items:center; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 0 16px 16px 16px;
+    }
+    @media (min-width: 760px){
+      .grid{ grid-template-columns: 1.15fr .85fr; }
+    }
+
+    .card{
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius2);
+      padding: 14px 14px;
+      box-shadow: var(--shadowSoft);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      margin-top: 12px;
+    }
+    .card h2{
+      margin: 0 0 8px 0;
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      letter-spacing: -.2px;
+    }
+    .card p{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .divider{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+      margin: 10px 0;
+    }
+
+    .quote{
+      margin-top:12px;
+      border-radius: var(--radius2);
+      background: linear-gradient(135deg, rgba(255,216,166,.10), rgba(255,107,183,.08), rgba(139,92,255,.08));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      padding: 16px 16px;
+    }
+    .quote .big{
+      font-family: "Playfair Display", serif;
+      font-size: 16px;
+      line-height: 1.65;
+      margin: 0;
+      color: rgba(250,247,255,.98);
+    }
+    .quote .sig{
+      margin-top:10px;
+      color: rgba(211,198,234,.95);
+      font-size: 13.5px;
+    }
+
+    /* COVER */
+    .cover-preview{
+      margin-top:10px;
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      box-shadow: var(--shadowSoft);
+      padding: 10px;
+    }
+    .cover-preview img{
+      width:100%;
+      height:auto;
+      object-fit: contain;
+      display:block;
+      border-radius: 14px;
+      background: rgba(0,0,0,.12);
+    }
+    .cover-caption{
+      margin-top:10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(15,15,28,.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: var(--shadowSoft);
+      color: rgba(250,247,255,.95);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* VIDEO */
+    .video-box{
+      margin-top: 10px;
+      display:flex;
+      justify-content:center;
+    }
+    video{
+      width: min(520px, 92vw);
+      max-height: 52vh;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.25);
+      box-shadow: var(--shadowSoft);
+    }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (min-width: 760px){
+      .gallery{ grid-template-columns: repeat(4, 1fr); }
+    }
+    .tile{
+      border-radius: 16px;
+      overflow:hidden;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      aspect-ratio: 1 / 1;
+      box-shadow: 0 12px 26px rgba(0,0,0,.30);
+      position:relative;
+    }
+    .tile img{
+      width:100%; height:100%;
+      object-fit: cover;
+      display:block;
+      transform: scale(1.01);
+    }
+    .tile::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.00), rgba(0,0,0,.22));
+      opacity:.55;
+      pointer-events:none;
+    }
+
+    .footer{
+      margin-top: 16px;
+      padding: 14px 2px 30px 2px;
+      color: rgba(211,198,234,.78);
+      font-size: 12.5px;
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shimmer" aria-hidden="true"></div>
+  <div class="sparkles" aria-hidden="true"></div>
+  <div class="fx-layer" aria-hidden="true" id="fxLayer"></div>
+
+  <main class="wrap">
+    <div class="topbar">
+      <div class="badge"><span class="dot"></span><span>08 de marzo • Día Internacional de la Mujer</span></div>
+      <div class="chip">Para mamá Irma ✿</div>
+    </div>
+
+    <section class="hero">
+      <div class="ribbon"></div>
+
+      <div class="hero-inner">
+        <h1>Feliz día de la mujer, mamá Irma</h1>
+
+        <p class="subtitle">
+          Hoy celebro la mujer maravillosa que eres: tu valentía, tu amor y tu forma de darlo todo por nosotros.
+          Gracias por cada abrazo, por cada consejo, por tu paciencia y por tu corazón.
+          <br/><br/>
+          Que este Día de la Mujer sea para ti un recordatorio de lo importante, valiosa e increíble que eres.
+          Te amo con todo mi corazón, mamá.
+        </p>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="goVideoBtn" type="button">
+            <span class="icon">▶</span>
+            Ver el video
+          </button>
+          <button class="btn btn-ghost" id="goPhotosBtn" type="button">
+            <span class="icon">⧉</span>
+            Ver fotos
+          </button>
+          <button class="btn btn-ghost" id="shareBtn" type="button">
+            <span class="icon">⤴</span>
+            Compartir
+          </button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card" style="margin-top:0;">
+          <h2>Gracias por…</h2>
+          <p>
+            ✦ Ser mi apoyo cuando lo necesito<br/>
+            ✦ Cuidarnos con amor todos los días<br/>
+            ✦ Enseñarme con tu ejemplo y tu fortaleza<br/>
+            ✦ No rendirte, incluso en los días difíciles
+          </p>
+          <div class="divider"></div>
+          <p style="margin:0; color: rgba(211,198,234,.92); font-size:12.8px; line-height:1.55;">
+            Hoy y siempre: gracias por ser tú.
+          </p>
+        </article>
+
+        <article class="card" style="margin-top:0;">
+          <h2>Hoy te celebro</h2>
+          <p>
+            Hoy es tu día para sonreír, para sentirte orgullosa de todo lo que has logrado,
+            y para recordar que tu amor deja huella. ¡Feliz Día de la Mujer, mamá Irma!
+          </p>
+          <div class="divider"></div>
+          <p style="margin:0; color: rgba(211,198,234,.92); font-size:12.8px; line-height:1.55;">
+            Con muchísimo cariño y admiración.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <div class="quote">
+      <p class="big">
+        “Gracias por ser amor, por ser fuerza y por ser luz.
+        Feliz Día de la Mujer, mamá Irma.”
+      </p>
+      <div class="sig">— Con amor, Byron</div>
+    </div>
+
+    <section class="card" id="cover">
+      <h2>Portada</h2>
+      <p>Una foto especial para abrir esta página.</p>
+
+      <div class="cover-preview">
+        <img src="01.jpg" alt="Portada para mamá Irma">
+        <div class="cover-caption">
+          Un beso que lo dice todo: gracias por tu amor, mamá Irma.
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="video">
+      <h2>Video</h2>
+      <p>Un video hecho con amor, para celebrarte hoy.</p>
+
+      <div class="video-box">
+        <video id="videoPlayer" controls playsinline preload="metadata">
+          <source src="irma.mp4" type="video/mp4" />
+          Tu navegador no puede reproducir este video.
+        </video>
+      </div>
+
+      <div class="actions" style="margin-top:10px;">
+        <a class="btn btn-primary" href="irma.mp4" target="_blank" rel="noopener">
+          <span class="icon">↗</span>
+          Abrir video aparte
+        </a>
+        <button class="btn btn-ghost" id="toggleVideoBtn" type="button">
+          <span class="icon">⏯</span>
+          Reproducir / Pausar
+        </button>
+      </div>
+    </section>
+
+    <section class="card" id="photos">
+      <h2>Fotos</h2>
+      <p>Recuerdos bonitos para decirte: gracias por todo, mamá.</p>
+
+      <div class="gallery" aria-label="Galería de fotos">
+        <div class="tile"><img src="01.jpg" alt="Foto 1 para mamá Irma"></div>
+        <div class="tile"><img src="02.jpg" alt="Foto 2 para mamá Irma"></div>
+        <div class="tile"><img src="03.jpg" alt="Foto 3 para mamá Irma"></div>
+        <div class="tile"><img src="04.jpg" alt="Foto 4 para mamá Irma"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2>Detalles que te hacen única</h2>
+      <p style="line-height:1.7;">
+        ✦ Tu amor constante<br/>
+        ✦ Tu fuerza tranquila<br/>
+        ✦ Tu paciencia y tu fe<br/>
+        ✦ Tu forma de cuidar a la familia<br/>
+        ✦ Tu corazón, que siempre piensa en los demás
+      </p>
+    </section>
+
+    <div class="footer">
+      Hecho con amor para Irma • 08/03/2026
+    </div>
+  </main>
+
+  <script>
+    // Navigation buttons
+    const goVideoBtn = document.getElementById('goVideoBtn');
+    const goPhotosBtn = document.getElementById('goPhotosBtn');
+    const shareBtn = document.getElementById('shareBtn');
+
+    const videoSection = document.getElementById('video');
+    const videoPlayer = document.getElementById('videoPlayer');
+    const toggleVideoBtn = document.getElementById('toggleVideoBtn');
+
+    goVideoBtn.addEventListener('click', () => {
+      videoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { videoPlayer.play(); } catch(e) {}
+    });
+
+    goPhotosBtn.addEventListener('click', () => {
+      document.getElementById('photos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    toggleVideoBtn.addEventListener('click', async () => {
+      try{
+        if(videoPlayer.paused) await videoPlayer.play();
+        else videoPlayer.pause();
+      } catch(e){}
+    });
+
+    shareBtn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'Feliz Día de la Mujer, mamá Irma',
+        text: 'Mamá Irma, esta página es para ti. Te amo.',
+        url: window.location.href
+      };
+      try{
+        if(navigator.share) await navigator.share(shareData);
+        else{
+          await navigator.clipboard.writeText(window.location.href);
+          alert('Tu navegador no tiene compartir. Copié el enlace al portapapeles.');
+        }
+      } catch(e){}
+    });
+
+    // FX: hearts + petals (more)
+    const fxLayer = document.getElementById('fxLayer');
+    function rand(min, max){ return min + Math.random() * (max - min); }
+
+    function addHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+
+      const x = rand(0, 100);
+      const s = rand(14, 36);
+      const d = rand(7, 16);
+      const o = rand(0.14, 0.34);
+      const r = rand(-24, 24);
+      const dx = rand(-30, 30);
+
+      h.style.setProperty('--x', x + 'vw');
+      h.style.setProperty('--s', s + 'px');
+      h.style.setProperty('--d', d + 's');
+      h.style.setProperty('--o', o.toFixed(2));
+      h.style.setProperty('--r', r + 'deg');
+      h.style.setProperty('--dx', dx.toFixed(0));
+      h.style.animationDelay = (-Math.random() * d) + 's';
+
+      fxLayer.appendChild(h);
+    }
+
+    function addPetal(){
+      const p = document.createElement('div');
+      p.className = 'petal';
+
+      const x = rand(0, 100);
+      const s = rand(16, 44);
+      const d = rand(9, 20);
+      const o = rand(0.10, 0.28);
+      const r = rand(-35, 35);
+      const dx = rand(-40, 40);
+
+      p.style.setProperty('--x', x + 'vw');
+      p.style.setProperty('--s', s + 'px');
+      p.style.setProperty('--d', d + 's');
+      p.style.setProperty('--o', o.toFixed(2));
+      p.style.setProperty('--r', r + 'deg');
+      p.style.setProperty('--dx', dx.toFixed(0));
+      p.style.animationDelay = (-Math.random() * d) + 's';
+
+      fxLayer.appendChild(p);
+    }
+
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const HEARTS_COUNT = reduceMotion ? 0 : 34;
+    const PETALS_COUNT = reduceMotion ? 0 : 22;
+
+    for(let i=0; i<HEARTS_COUNT; i++) addHeart();
+    for(let i=0; i<PETALS_COUNT; i++) addPetal();
+  </script>
+</body>
+</html>
